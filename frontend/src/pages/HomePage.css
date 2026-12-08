@@ -1,0 +1,399 @@
+/* ================================================
+   DocuMind AI — Kinetic Interactive Hero
+   ================================================ */
+
+.hero-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--bg-chat);
+  position: relative;
+  overflow: hidden;
+  padding: 1.25rem 2rem 1.75rem;
+}
+
+.hero-mesh {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.24), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(99, 102, 241, 0.28), transparent 45%),
+    radial-gradient(circle at 50% 85%, rgba(34, 211, 238, 0.18), transparent 42%);
+  filter: blur(75px);
+  animation: auroraDrift 16s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at 50% 50%, #000 32%, transparent 82%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 32%, transparent 82%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Fullscreen Drag Overlay on Hero */
+.hero-drop-overlay {
+  position: fixed;
+  inset: 1rem;
+  border-radius: var(--radius-xl);
+  border: 2px dashed var(--accent-primary);
+  background: rgba(8, 9, 14, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  color: #fff;
+  animation: fadeIn 0.18s ease;
+  pointer-events: none;
+}
+
+.hero-drop-ring {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #10b981, #06b6d4, #6366f1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pulseGlow 2s infinite;
+}
+
+/* Header */
+.hero-header {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+.hero-logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #10b981, #06b6d4, #6366f1);
+  background-size: 200% 200%;
+  animation: gradientFlow 5s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+}
+
+.hero-nav-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-full);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.hero-nav-pill:hover {
+  border-color: var(--accent-primary);
+}
+
+/* Main Split Stage */
+.hero-stage {
+  position: relative;
+  z-index: 5;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 3rem;
+  padding: 1.5rem 0;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.38rem 0.95rem;
+  border-radius: var(--radius-full);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.hero-tag-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.hero-tag-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #10b981;
+  animation: pulseRing 2.2s ease-out infinite;
+}
+
+.hero-headline {
+  font-size: clamp(2.85rem, 6.2vw, 4.9rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  margin-bottom: 1.2rem;
+}
+
+.hero-headline span {
+  display: block;
+  background: linear-gradient(120deg, #10b981, #22d3ee, #818cf8, #ec4899);
+  background-size: 260% 260%;
+  animation: gradientFlow 6s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 2.25rem;
+  font-weight: 500;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hero-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.95rem 1.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #10b981, #06b6d4, #6366f1);
+  background-size: 200% 200%;
+  animation: gradientFlow 5s ease infinite;
+  box-shadow: 0 14px 36px rgba(99, 102, 241, 0.35), 0 0 28px rgba(16, 185, 129, 0.25);
+}
+
+.hero-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.hero-cta-secondary:hover {
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-cta-secondary svg {
+  transition: transform var(--transition-fast);
+}
+
+.hero-cta-secondary:hover svg {
+  transform: translateX(3px);
+}
+
+.hero-error {
+  margin-top: 0.9rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--danger-light);
+  color: var(--danger);
+  font-size: 0.82rem;
+}
+
+/* 3D Interactive Orbital Visual */
+.hero-visual-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+}
+
+.hero-orbit-stage {
+  position: relative;
+  width: 470px;
+  height: 470px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease-out;
+  transform-style: preserve-3d;
+}
+
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-ring-1 {
+  width: 220px;
+  height: 220px;
+  border: 1px dashed var(--border-hover);
+  animation: spin 24s linear infinite;
+}
+
+.orbit-ring-2 {
+  width: 365px;
+  height: 365px;
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  animation: spin 36s linear infinite reverse;
+}
+
+.orbit-ring-3 {
+  width: 450px;
+  height: 450px;
+  border: 1px solid rgba(16, 185, 129, 0.14);
+  animation: spin 52s linear infinite;
+}
+
+.orbit-satellite {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 14px #22d3ee;
+}
+
+.orbit-ring-2 .orbit-satellite {
+  background: #818cf8;
+  box-shadow: 0 0 14px #818cf8;
+}
+
+/* SVG Neural Circuit Brain lives in NeuralCircuitBrain.css */
+
+.orbit-node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1rem;
+  border-radius: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+  animation: floatSlow 4.5s ease-in-out infinite;
+  transform: translateZ(26px);
+  cursor: pointer;
+}
+
+.orbit-node:hover {
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+.orbit-node-1 {
+  top: 26px;
+  left: 20px;
+  animation-delay: 0s;
+}
+
+.orbit-node-2 {
+  top: 44px;
+  right: 10px;
+  animation-delay: -1.3s;
+}
+
+.orbit-node-3 {
+  bottom: 42px;
+  left: 10px;
+  animation-delay: -2.4s;
+}
+
+.orbit-node-4 {
+  bottom: 22px;
+  right: 22px;
+  animation-delay: -3.2s;
+}
+
+.hero-spacer {
+  height: 1px;
+}
+
+@media (max-width: 920px) {
+  .hero-stage {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 2.25rem;
+  }
+  .hero-copy {
+    align-items: center;
+    text-align: center;
+  }
+  .hero-actions {
+    justify-content: center;
+  }
+  .hero-orbit-stage {
+    width: 310px;
+    height: 310px;
+  }
+  .orbit-ring-2 {
+    width: 265px;
+    height: 265px;
+  }
+  .orbit-ring-3 {
+    width: 310px;
+    height: 310px;
+  }
+}

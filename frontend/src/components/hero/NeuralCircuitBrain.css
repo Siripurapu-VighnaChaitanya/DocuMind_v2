@@ -1,0 +1,144 @@
+/* ================================================
+   DocuMind AI — Animated SVG Neural Circuit Brain
+   ================================================ */
+
+@keyframes signalTravel {
+  0% {
+    stroke-dashoffset: 260;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -260;
+    opacity: 0;
+  }
+}
+
+@keyframes nodeTwinkle {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes chipCoreBeat {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.neural-svg-wrap {
+  position: relative;
+  width: 455px;
+  height: 385px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transform: translateZ(46px);
+  animation: floatSlow 5.2s ease-in-out infinite;
+  transition: filter var(--transition-base), transform var(--transition-base);
+}
+
+.neural-svg-wrap:hover {
+  filter: drop-shadow(0 0 28px rgba(34, 211, 238, 0.45));
+}
+
+.neural-svg-aura {
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.35), rgba(99, 102, 241, 0.2), transparent 72%);
+  filter: blur(26px);
+  animation: pulseGlow 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.neural-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.circuit-base-path {
+  fill: none;
+  stroke: url(#circuitStroke);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.42;
+  transition: opacity var(--transition-fast);
+}
+
+.neural-svg-wrap:hover .circuit-base-path {
+  opacity: 0.65;
+}
+
+.circuit-pulse-path {
+  fill: none;
+  stroke: url(#pulseStroke);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 28 232;
+  animation: signalTravel 3.4s linear infinite;
+}
+
+.neural-svg-wrap:hover .circuit-pulse-path {
+  animation-duration: 1.9s;
+}
+
+.circuit-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nodeTwinkle 2.8s ease-in-out infinite;
+}
+
+.chip-core-rect {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chipCoreBeat 2.6s ease-in-out infinite;
+}
+
+.neural-upload-badge {
+  position: absolute;
+  bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.neural-svg-wrap:hover .neural-upload-badge {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 920px) {
+  .neural-svg-wrap {
+    width: 335px;
+    height: 285px;
+  }
+}
