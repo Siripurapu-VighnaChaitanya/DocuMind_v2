@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { BookOpen, Sparkles, FileText, HelpCircle, StickyNote, Briefcase, Copy, Check } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -14,24 +14,25 @@ const STUDY_TOOLS = [
   { id: 'interview', label: 'Interview', icon: Briefcase },
 ];
 
-export default function RightPanel({ open, activeTab = 'sources', onTabChange, sources, selectedDocument }) {
+export default function RightPanel({
+  open,
+  activeTab = 'sources',
+  onTabChange,
+  sources,
+  selectedDocument,
+  readyDocuments = [],
+  onSelectDocument,
+  initialTool = null,
+}) {
   const [activeTool, setActiveTool] = useState(null);
   const [studyData, setStudyData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [answers, setAnswers] = useState({});
   const [copiedId, setCopiedId] = useState('');
+  const autoRanRef = useRef(false);
 
-  useEffect(() => {
-    setStudyData(null);
-    setActiveTool(null);
-    setError('');
-    setAnswers({});
-  }, [selectedDocument?.id]);
-
-  if (!open) return null;
-
-  const runTool = async (toolId) => {
+  const runTool = useCallback(async (toolId) => {
     if (!selectedDocument || selectedDocument.status !== 'ready') return;
     setActiveTool(toolId);
     setLoading(true);
@@ -51,7 +52,30 @@ export default function RightPanel({ open, activeTab = 'sources', onTabChange, s
     } finally {
       setLoading(false);
     }
-  };
+  }, [selectedDocument]);
+
+  useEffect(() => {
+    setStudyData(null);
+    setActiveTool(null);
+    setError('');
+    setAnswers({});
+  }, [selectedDocument?.id]);
+
+  // Auto-run initial tool when navigated directly from Hero (e.g. NOTES or QUIZ node)
+  useEffect(() => {
+    if (
+      open &&
+      activeTab === 'study' &&
+      initialTool &&
+      selectedDocument?.status === 'ready' &&
+      !autoRanRef.current
+    ) {
+      autoRanRef.current = true;
+      runTool(initialTool);
+    }
+  }, [open, activeTab, initialTool, selectedDocument, runTool]);
+
+  if (!open) return null;
 
   const copyText = (key, text) => {
     navigator.clipboard.writeText(text);
@@ -109,9 +133,26 @@ export default function RightPanel({ open, activeTab = 'sources', onTabChange, s
       ) : (
         <div className="right-panel-study">
           {!selectedDocument ? (
-            <p className="right-panel-empty">
-              Select a file on the left to unlock Study AI.
-            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+              <p className="right-panel-empty" style={{ marginTop: '0.5rem' }}>
+                {readyDocuments.length > 0
+                  ? 'Pick a file to generate Notes, Quiz, or Summary:'
+                  : 'Upload a file first to unlock Study AI.'}
+              </p>
+              {readyDocuments.map((doc) => (
+                <button
+                  key={doc.id}
+                  onClick={() => onSelectDocument?.(doc.id)}
+                  className="study-tool-btn btn-press"
+                  style={{ justifyContent: 'flex-start' }}
+                >
+                  <FileText size={13} style={{ color: 'var(--accent-primary)', flexShrink: 0 }} />
+                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    {doc.original_name || doc.filename}
+                  </span>
+                </button>
+              ))}
+            </div>
           ) : selectedDocument.status !== 'ready' ? (
             <p className="right-panel-empty">
               Indexing document... Ready in a moment.

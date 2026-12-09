@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import {
   PanelLeft,
   PanelLeftClose,
-  BookOpen,
+  PanelRightClose,
   Sparkles,
   Brain,
   Upload,
@@ -24,6 +24,7 @@ export default function ChatPage() {
   const { theme, toggleTheme } = useTheme();
   const {
     documents,
+    readyDocuments,
     loading,
     uploadProgress,
     uploadFiles,
@@ -48,6 +49,7 @@ export default function ChatPage() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [rightPanelOpen, setRightPanelOpen] = useState(() => Boolean(location.state?.rightTab));
   const [rightTab, setRightTab] = useState(() => location.state?.rightTab || 'sources');
+  const [initialStudyTool] = useState(() => location.state?.studyTool || null);
   const [globalDragging, setGlobalDragging] = useState(false);
 
   useEffect(() => {
@@ -71,6 +73,13 @@ export default function ChatPage() {
     setSelectedDocIds((prev) => prev.filter((id) => documents.some((d) => d.id === id)));
   }, [documents]);
 
+  // Auto-select first ready doc when arriving directly into Study AI from Hero
+  useEffect(() => {
+    if (rightPanelOpen && rightTab === 'study' && selectedDocIds.length === 0 && readyDocuments.length > 0) {
+      setSelectedDocIds([readyDocuments[0].id]);
+    }
+  }, [rightPanelOpen, rightTab, selectedDocIds.length, readyDocuments]);
+
   const handleSelectDoc = useCallback((id) => {
     setSelectedDocIds((prev) =>
       prev.includes(id) ? prev.filter((d) => d !== id) : [...prev, id]
@@ -78,12 +87,12 @@ export default function ChatPage() {
   }, []);
 
   const handleToggleSelectAll = useCallback(() => {
-    const readyIds = documents.filter((d) => d.status === 'ready').map((d) => d.id);
+    const readyIds = readyDocuments.map((d) => d.id);
     setSelectedDocIds((prev) => {
       const allSelected = readyIds.length > 0 && readyIds.every((id) => prev.includes(id));
       return allSelected ? [] : readyIds;
     });
-  }, [documents]);
+  }, [readyDocuments]);
 
   const handleUploadAndSelect = useCallback(
     async (files) => {
@@ -116,15 +125,6 @@ export default function ChatPage() {
     },
     [loadChat, documents]
   );
-
-  const openRightTab = (tab) => {
-    if (rightPanelOpen && rightTab === tab) {
-      setRightPanelOpen(false);
-    } else {
-      setRightTab(tab);
-      setRightPanelOpen(true);
-    }
-  };
 
   const selectedDocs = documents.filter((d) => selectedDocIds.includes(d.id));
   const selectedDocument = selectedDocs[0] || null;
@@ -192,19 +192,12 @@ export default function ChatPage() {
 
         <div className="chat-header-group">
           <button
-            onClick={() => openRightTab('sources')}
-            className={`panel-toggle-btn btn-press ${rightPanelOpen && rightTab === 'sources' ? 'active' : ''}`}
+            onClick={() => setRightPanelOpen((o) => !o)}
+            className={`panel-toggle-btn btn-press ${rightPanelOpen ? 'active' : ''}`}
+            title="Toggle Sources & Study Studio"
           >
-            <BookOpen size={14} />
-            <span>Sources</span>
-          </button>
-
-          <button
-            onClick={() => openRightTab('study')}
-            className={`panel-toggle-btn btn-press ${rightPanelOpen && rightTab === 'study' ? 'active' : ''}`}
-          >
-            <Sparkles size={14} />
-            <span>Study AI</span>
+            {rightPanelOpen ? <PanelRightClose size={15} /> : <Sparkles size={15} />}
+            <span>Studio</span>
           </button>
 
           <ThemeToggle theme={theme} onToggle={toggleTheme} />
@@ -258,6 +251,9 @@ export default function ChatPage() {
           onTabChange={setRightTab}
           sources={currentSources}
           selectedDocument={selectedDocument}
+          readyDocuments={readyDocuments}
+          onSelectDocument={handleSelectDoc}
+          initialTool={initialStudyTool}
         />
       </div>
     </div>

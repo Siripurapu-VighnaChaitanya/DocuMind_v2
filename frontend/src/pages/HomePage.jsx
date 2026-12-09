@@ -4,10 +4,10 @@ import {
   Brain,
   ArrowRight,
   Upload,
-  FileText,
-  Image,
-  MessageSquare,
+  Eye,
+  StickyNote,
   GraduationCap,
+  ScanText,
   Loader2,
 } from 'lucide-react';
 import { useTheme } from '../hooks/useTheme';
@@ -15,6 +15,15 @@ import { documentsApi } from '../services/api';
 import ThemeToggle from '../components/common/ThemeToggle.jsx';
 import NeuralCircuitBrain from '../components/hero/NeuralCircuitBrain.jsx';
 import './HomePage.css';
+
+const PARTICLES = [
+  { top: '18%', left: '12%', delay: '0s', color: '#10b981' },
+  { top: '72%', left: '16%', delay: '1.4s', color: '#22d3ee' },
+  { top: '28%', left: '46%', delay: '2.6s', color: '#818cf8' },
+  { top: '82%', left: '42%', delay: '0.8s', color: '#22d3ee' },
+  { top: '16%', left: '88%', delay: '1.9s', color: '#818cf8' },
+  { top: '76%', left: '84%', delay: '3.1s', color: '#ec4899' },
+];
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -90,7 +99,23 @@ export default function HomePage() {
 
       <div className="hero-mesh" />
       <div className="hero-grid" />
+      <div className="hero-particles">
+        {PARTICLES.map((p, idx) => (
+          <span
+            key={idx}
+            className="hero-particle"
+            style={{
+              top: p.top,
+              left: p.left,
+              animationDelay: p.delay,
+              background: p.color,
+              boxShadow: `0 0 12px ${p.color}`,
+            }}
+          />
+        ))}
+      </div>
 
+      {/* Clean Minimal Header — No Duplicate Upload/Chat Buttons */}
       <header className="hero-header">
         <div className="hero-logo">
           <div className="hero-logo-mark">
@@ -99,26 +124,7 @@ export default function HomePage() {
           <span>DocuMind</span>
         </div>
 
-        <div className="hero-nav-pills">
-          <button
-            onClick={() => fileInputRef.current?.click()}
-            disabled={uploading}
-            className="hero-nav-pill glass-panel btn-press"
-          >
-            <Upload size={14} style={{ color: 'var(--accent-primary)' }} />
-            <span>Upload</span>
-          </button>
-
-          <button
-            onClick={() => navigate('/chat')}
-            className="hero-nav-pill glass-panel btn-press"
-          >
-            <MessageSquare size={14} style={{ color: 'var(--accent-secondary)' }} />
-            <span>Chat</span>
-          </button>
-
-          <ThemeToggle theme={theme} onToggle={toggleTheme} />
-        </div>
+        <ThemeToggle theme={theme} onToggle={toggleTheme} />
       </header>
 
       <main className="hero-stage">
@@ -181,13 +187,14 @@ export default function HomePage() {
               uploading={uploading}
             />
 
+            {/* Unique Feature Badges (Zero Duplicate Labels) */}
             <button
-              onClick={() => fileInputRef.current?.click()}
+              onClick={() => navigate('/chat', { state: { rightTab: 'sources' } })}
               className="orbit-node orbit-node-1 glass-panel btn-press"
-              title="Upload PDF / Docs"
+              title="OCR & Document Parsing"
             >
-              <FileText size={15} style={{ color: '#10b981' }} />
-              <span>UPLOAD</span>
+              <ScanText size={15} style={{ color: '#10b981' }} />
+              <span>OCR</span>
             </button>
 
             <button
@@ -195,23 +202,23 @@ export default function HomePage() {
               className="orbit-node orbit-node-2 glass-panel btn-press"
               title="Open Sources & Vision"
             >
-              <Image size={15} style={{ color: '#22d3ee' }} />
+              <Eye size={15} style={{ color: '#22d3ee' }} />
               <span>VISION</span>
             </button>
 
             <button
-              onClick={() => navigate('/chat')}
+              onClick={() => navigate('/chat', { state: { rightTab: 'study', studyTool: 'notes' } })}
               className="orbit-node orbit-node-3 glass-panel btn-press"
-              title="Open AI Chat"
+              title="Generate Study Notes"
             >
-              <MessageSquare size={15} style={{ color: '#818cf8' }} />
-              <span>CHAT</span>
+              <StickyNote size={15} style={{ color: '#818cf8' }} />
+              <span>NOTES</span>
             </button>
 
             <button
-              onClick={() => navigate('/chat', { state: { rightTab: 'study' } })}
+              onClick={() => navigate('/chat', { state: { rightTab: 'study', studyTool: 'mcq' } })}
               className="orbit-node orbit-node-4 glass-panel btn-press"
-              title="Open Study AI Studio"
+              title="Generate Interactive Quiz"
             >
               <GraduationCap size={15} style={{ color: '#ec4899' }} />
               <span>QUIZ</span>
